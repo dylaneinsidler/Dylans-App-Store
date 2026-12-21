@@ -1,0 +1,28 @@
+{
+  "name": "Dylan's Mixology",
+  "short": "Mixology",
+  "subtitle": "A cocktail a day, and how to make it",
+  "category": "Learn",
+  "order": 12,
+  "background": "#0e0f12",
+  "internet": "Needed (for the photos)",
+  "source": [
+    "Dylan's Mixology",
+    "Dylan's Drink of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js"
+  ],
+  "description": [
+    "Mixology: a new cocktail every day, the same one as on the wall: the drink, what you need (every ingredient with its measure, in ounces), how to make it, its story, its glass and its family.",
+    "82 drinks: every official IBA cocktail and well-known classics, from the Old Fashioned and the Negroni to the Mojito, the Mai Tai and the Espresso Martini. Recipes and photos from TheCocktailDB."
+  ],
+  "features": [
+    "A new cocktail every day",
+    "What you need, in ounces",
+    "How to make it",
+    "Its story",
+    "Light or dark"
+  ]
+}

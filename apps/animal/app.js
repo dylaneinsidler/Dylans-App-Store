@@ -6,6 +6,31 @@
   const q = Phone.params, html = document.documentElement;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // ---- Its own fonts, as on the desktop (Animal 2.4, animal.css): Alegreya and Alegreya Sans, from Google Fonts. The
+  // page waits for them (2.5 seconds at most) rather than jump from one font to another; sw.js keeps them for next time.
+  const FONTS = 'family=Alegreya:ital,wght@0,400..900;1,400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;0,800;1,400';
+  let fontsIn = false;
+  const fontsDone = () => { if (fontsIn) return; fontsIn = true; fit(); html.classList.remove('fonts-wait'); };
+  html.classList.add('fonts-wait');
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${FONTS}&display=swap` });
+  link.onload = () => { void document.body.offsetWidth; (document.fonts ? document.fonts.ready : Promise.resolve()).then(fontsDone); };
+  link.onerror = fontsDone;
+  document.head.append(link);
+  setTimeout(fontsDone, 2500);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => fit());
+
+  // A long name (Eastern Diamondback Rattlesnake, Wilson's Bird-Of-Paradise) shrinks until no word is wider than the
+  // screen, and it takes three lines at most.
+  function fit() {
+    const h = document.querySelector('#animal .d-title h1');
+    if (!h) return;
+    h.style.fontSize = '';
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    const lines = () => h.offsetHeight / (parseFloat(getComputedStyle(h).lineHeight) || size);
+    while (size > 24 && (h.scrollWidth > h.clientWidth + 1 || lines() > 3.2)) { size -= 2; h.style.fontSize = size + 'px'; }
+  }
+  addEventListener('resize', () => fit());
+
   let theme = q.get('theme') || Phone.store.get('animal.theme', 'dark');
   function setTheme(t) {
     theme = t === 'light' ? 'light' : 'dark';
@@ -60,15 +85,16 @@
       <div class="d-title"><span class="d-tag" style="background:${c}">${esc(a.group)}</span>
         <h1 class="serif" style="margin-top:10px">${esc(a.name)}</h1><div class="sub">${esc(a.sci || '')}</div></div>
       ${a.photo ? `<div class="d-pic"><img src="${esc(thumb(a.photo.src))}" alt="" loading="lazy"><div class="credit">Photo: ${esc(a.photo.credit || '')}${a.photo.license ? ` &middot; ${esc(a.photo.license)}` : ''} &middot; Wikimedia Commons</div></div>` : ''}
-      <div class="d-card"><h2>What it teaches</h2><p class="big">${esc(a.lesson)}</p></div>
-      <div class="d-card"><h2>Where it lives</h2>${rangeMap(a)}<p style="margin-top:10px">${esc(a.where)}</p></div>
-      <div class="d-card"><h2>What it eats</h2><p>${esc(a.diet)}</p></div>
+      <div class="d-card"><h2>What it teaches</h2><p class="big" style="--g:${c}">${esc(a.lesson)}</p></div>
+      <div class="d-card"><h2>Where it lives</h2>${rangeMap(a)}<p class="where">${esc(a.where)}</p></div>
+      <div class="d-card"><h2>What it eats</h2><p class="mid">${esc(a.diet)}</p></div>
       <div class="d-card"><h2>About</h2><p>${esc(a.about)}</p></div>
       <div class="d-card"><h2>Fun facts</h2><ol>${(a.facts || []).map(f => `<li>${esc(f)}</li>`).join('')}</ol></div>
       ${facts.length ? `<div class="d-card"><h2>The numbers</h2><div class="d-facts">${facts.map(([k, v]) => `<div>${k}<b>${esc(v)}</b></div>`).join('')}</div></div>` : ''}`;
     // (no "Tomorrow" preview: Dylan took it off, October 19, 2026)
     document.querySelector('.d-theme').onclick = ev => { const b = ev.target.closest('button'); if (b) setTheme(b.dataset.t); };
     setTheme(theme);
+    fit();
   }
   draw();
   addEventListener('hashchange', draw);

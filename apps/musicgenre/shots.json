@@ -1,0 +1,26 @@
+[
+ {
+  "name": "A genre",
+  "url": "#n=50",
+  "settle": 6000
+ },
+ {
+  "name": "Where it was born",
+  "url": "#n=50",
+  "settle": 6000,
+  "scroll": ".o-where",
+  "offset": 150
+ },
+ {
+  "name": "Listen",
+  "url": "#n=37",
+  "settle": 6000,
+  "scroll": ".o-song",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=51",
+  "settle": 6000
+ }
+]

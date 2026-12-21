@@ -2,3 +2,33 @@
 :root { --land: #2a2d34; }
 :root[data-theme="light"] { --land: #dcd8cf; }
 .d-map { background: transparent; }
+
+/* ---- Its own fonts, as on the desktop (animal.css, Animal 2.4), like an old field guide: Alegreya (a warm book
+   typeface) for the name, the lesson, the scientific name in italics and the short answers; Alegreya Sans for the
+   reading and the labels. app.js loads them from Google Fonts and waits for them (2.5 seconds at most). */
+:root { --serif: 'Alegreya', 'Iowan Old Style', Georgia, serif; --sans: 'Alegreya Sans', -apple-system, 'Segoe UI', system-ui, sans-serif; }
+.fonts-wait #animal { opacity: 0; }
+#animal { transition: opacity .25s; font-family: var(--sans); }
+/* Numbers standing on the line, all the same height (Alegreya's own dip below it: 11 looked like ii). */
+#animal, #animal * { font-variant-numeric: lining-nums; }
+#animal .serif { font-family: var(--serif); }
+
+#animal .d-head .k { font-family: var(--sans); font-weight: 800; font-size: 13px; letter-spacing: .2em; }
+#animal .d-head .date { font-size: 15.5px; font-weight: 500; }
+#animal .d-theme button { font-family: var(--sans); font-weight: 700; font-size: 12.5px; }
+#animal .d-tag { font-family: var(--sans); font-weight: 800; font-size: 12.5px; letter-spacing: .12em; }
+#animal .d-title h1 { font-family: var(--serif); font-weight: 700; font-size: 48px; line-height: 1; letter-spacing: -.01em; overflow-wrap: normal; }
+#animal .d-title .sub { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 20px; margin-top: 4px; }
+#animal .d-pic .credit { font-family: var(--sans); font-size: 12px; }
+
+#animal .d-card h2 { font-family: var(--sans); font-weight: 800; font-size: 12.5px; letter-spacing: .18em; }
+#animal .d-card p { font-family: var(--sans); font-size: 18.5px; line-height: 1.45; }
+#animal .d-card ol { font-family: var(--sans); font-size: 18px; line-height: 1.42; }
+/* What it teaches: the desktop's quote, its line in the animal's group color */
+#animal .d-card .big { font-family: var(--serif); font-weight: 500; font-size: 23px; line-height: 1.34;
+  padding-left: 14px; border-left: 3px solid var(--g, var(--accent)); }
+/* Where it lives, and what it eats: the short answers in the book face, as on the desktop */
+#animal .d-card .where { margin-top: 10px; font-family: var(--serif); font-size: 19px; line-height: 1.35; color: var(--muted); }
+#animal .d-card .mid { font-family: var(--serif); font-size: 21px; line-height: 1.32; }
+#animal .d-facts div { font-family: var(--sans); font-weight: 800; font-size: 12px; letter-spacing: .14em; }
+#animal .d-facts b { font-family: var(--sans); font-weight: 500; font-size: 19px; }

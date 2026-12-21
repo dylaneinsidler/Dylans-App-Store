@@ -1,0 +1,19 @@
+[
+ {
+  "name": "A car",
+  "url": "#n=45",
+  "settle": 6000
+ },
+ {
+  "name": "More views",
+  "url": "#n=48",
+  "settle": 6000,
+  "scroll": ".o-gallery",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=14",
+  "settle": 6000
+ }
+]

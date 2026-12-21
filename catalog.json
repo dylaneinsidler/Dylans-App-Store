@@ -36,7 +36,7 @@
         "apps/ukulele/shots/3.jpg",
         "apps/ukulele/shots/4.jpg"
       ],
-      "version": "1.4"
+      "version": "1.5"
     },
     {
       "id": "bassoon",
@@ -66,7 +66,7 @@
         "apps/bassoon/shots/3.jpg",
         "apps/bassoon/shots/4.jpg"
       ],
-      "version": "1.3"
+      "version": "1.4"
     },
     {
       "id": "poetry",
@@ -97,7 +97,7 @@
         "apps/poetry/shots/4.jpg",
         "apps/poetry/shots/5.jpg"
       ],
-      "version": "1.5"
+      "version": "1.6"
     },
     {
       "id": "solar42f",
@@ -130,7 +130,7 @@
         "apps/solar42f/shots/2.jpg",
         "apps/solar42f/shots/3.jpg"
       ],
-      "version": "1.3.1"
+      "version": "1.3.2"
     },
     {
       "id": "weather",
@@ -162,7 +162,7 @@
         "apps/weather/shots/3.jpg",
         "apps/weather/shots/4.jpg"
       ],
-      "version": "1.9"
+      "version": "1.10"
     },
     {
       "id": "torah",
@@ -196,7 +196,38 @@
         "apps/torah/shots/4.jpg",
         "apps/torah/shots/5.jpg"
       ],
-      "version": "1.17"
+      "version": "1.18"
+    },
+    {
+      "id": "musicgenre",
+      "name": "Dylan's Music Genre of the Day",
+      "short": "Music Genre",
+      "subtitle": "A music genre a day, with songs to hear",
+      "category": "Music",
+      "description": [
+        "A new music genre every day, the same one as on the wall: a classic album, what it sounds like, where it was born on a map, its story, its key artists, and a song by each one to play (30 seconds each).",
+        "67 genres, from Delta blues and bebop to dub, Detroit techno, grunge and Afrobeats, in a shuffled order: all of them before any comes back."
+      ],
+      "features": [
+        "A new genre every day",
+        "What it sounds like, in a line",
+        "Where it was born, on a map",
+        "Five songs to play",
+        "Its key artists",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the covers and songs)",
+      "color": "#0e0f12",
+      "icon": "apps/musicgenre/icons/icon-512.png",
+      "url": "apps/musicgenre/",
+      "external": false,
+      "shots": [
+        "apps/musicgenre/shots/1.jpg",
+        "apps/musicgenre/shots/2.jpg",
+        "apps/musicgenre/shots/3.jpg",
+        "apps/musicgenre/shots/4.jpg"
+      ],
+      "version": "1.1"
     },
     {
       "id": "costar",
@@ -229,7 +260,7 @@
         "apps/costar/shots/3.jpg",
         "apps/costar/shots/4.jpg"
       ],
-      "version": "1.17"
+      "version": "1.18"
     },
     {
       "id": "element",
@@ -262,7 +293,7 @@
         "apps/element/shots/5.jpg",
         "apps/element/shots/6.jpg"
       ],
-      "version": "1.12"
+      "version": "1.14"
     },
     {
       "id": "tarot",
@@ -297,7 +328,7 @@
         "apps/tarot/shots/6.jpg",
         "apps/tarot/shots/7.jpg"
       ],
-      "version": "1.5"
+      "version": "1.6"
     },
     {
       "id": "animal",
@@ -326,7 +357,7 @@
         "apps/animal/shots/2.jpg",
         "apps/animal/shots/3.jpg"
       ],
-      "version": "2.2"
+      "version": "2.4"
     },
     {
       "id": "corkboard",
@@ -360,7 +391,7 @@
         "apps/corkboard/shots/3.jpg",
         "apps/corkboard/shots/4.jpg"
       ],
-      "version": "1.41"
+      "version": "1.43"
     },
     {
       "id": "aesop",
@@ -391,7 +422,7 @@
         "apps/aesop/shots/4.jpg",
         "apps/aesop/shots/5.jpg"
       ],
-      "version": "1.7"
+      "version": "1.8"
     },
     {
       "id": "artshow",
@@ -415,7 +446,36 @@
       "url": "https://dylaneinsidler.github.io/World-Art-Show/",
       "external": true,
       "shots": [],
-      "version": "2.14"
+      "version": "2.18"
+    },
+    {
+      "id": "artgenre",
+      "name": "Dylan's Art Genre of the Day",
+      "short": "Art Genre",
+      "subtitle": "An art movement a day, and how to spot it",
+      "category": "Art",
+      "description": [
+        "A new art movement every day, the same one as on the wall: one of its great paintings, how to spot the style, its story, its key artists and more of its pieces.",
+        "57 movements, from Gothic and the Renaissance through Impressionism, Cubism and Surrealism to Pop Art and Street Art, in a shuffled order: all of them before any comes back. The paintings come from the Art Institute of Chicago and Wikimedia Commons."
+      ],
+      "features": [
+        "A new art movement every day",
+        "How to spot it, in a line",
+        "Its key artists",
+        "More of its paintings",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the paintings)",
+      "color": "#0e0f12",
+      "icon": "apps/artgenre/icons/icon-512.png",
+      "url": "apps/artgenre/",
+      "external": false,
+      "shots": [
+        "apps/artgenre/shots/1.jpg",
+        "apps/artgenre/shots/2.jpg",
+        "apps/artgenre/shots/3.jpg"
+      ],
+      "version": "1.2"
     },
     {
       "id": "athletics",
@@ -455,7 +515,7 @@
         "apps/athletics/shots/5.jpg",
         "apps/athletics/shots/6.jpg"
       ],
-      "version": "2.9"
+      "version": "2.10"
     },
     {
       "id": "pokemon",
@@ -487,7 +547,36 @@
         "apps/pokemon/shots/4.jpg",
         "apps/pokemon/shots/5.jpg"
       ],
-      "version": "1.6"
+      "version": "1.8"
+    },
+    {
+      "id": "fashion",
+      "name": "Dylan's Fashion Style of the Day",
+      "short": "Style",
+      "subtitle": "A fashion style a day, for men and women",
+      "category": "Art",
+      "description": [
+        "A new fashion style every day, the same one as on the wall: a photo of the look, the look in a line, its story, and its key pieces for men and for women.",
+        "32 styles, from Victorian and flapper to mod, punk, hip-hop, grunge, Miami Vice and quiet luxury, in a shuffled order."
+      ],
+      "features": [
+        "A new style every day",
+        "The look, in a line",
+        "Key pieces for men and for women",
+        "More photos",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the photos)",
+      "color": "#0e0f12",
+      "icon": "apps/fashion/icons/icon-512.png",
+      "url": "apps/fashion/",
+      "external": false,
+      "shots": [
+        "apps/fashion/shots/1.jpg",
+        "apps/fashion/shots/2.jpg",
+        "apps/fashion/shots/3.jpg"
+      ],
+      "version": "1.2"
     },
     {
       "id": "flags",
@@ -522,7 +611,7 @@
         "apps/flags/shots/4.jpg",
         "apps/flags/shots/5.jpg"
       ],
-      "version": "1.7"
+      "version": "1.8"
     },
     {
       "id": "games",
@@ -553,7 +642,7 @@
         "apps/games/shots/4.jpg",
         "apps/games/shots/5.jpg"
       ],
-      "version": "1.6"
+      "version": "1.7"
     },
     {
       "id": "bjj",
@@ -584,7 +673,124 @@
         "apps/bjj/shots/3.jpg",
         "apps/bjj/shots/4.jpg"
       ],
-      "version": "1.6"
+      "version": "1.7"
+    },
+    {
+      "id": "car",
+      "name": "Dylan's Car of the Day",
+      "short": "Car",
+      "subtitle": "A great car a day, and why it matters",
+      "category": "Learn",
+      "description": [
+        "A new great car every day, the same one as on the wall: the car, why it matters, its story, more views and its numbers (maker, years, engine, layout, designer).",
+        "74 cars, from the Model T and the Beetle through muscle cars, Ferraris, Lamborghinis and the Japanese legends to Tesla, in a shuffled order."
+      ],
+      "features": [
+        "A new car every day",
+        "Why it matters",
+        "More views",
+        "Its numbers",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the photos)",
+      "color": "#0e0f12",
+      "icon": "apps/car/icons/icon-512.png",
+      "url": "apps/car/",
+      "external": false,
+      "shots": [
+        "apps/car/shots/1.jpg",
+        "apps/car/shots/2.jpg",
+        "apps/car/shots/3.jpg"
+      ],
+      "version": "1.3"
+    },
+    {
+      "id": "gem",
+      "name": "Dylan's Florida Hidden Gem of the Day",
+      "short": "Hidden Gem",
+      "subtitle": "A South Florida hidden gem a day",
+      "category": "Every Day",
+      "description": [
+        "A new South Florida hidden gem every day, the same one as on the wall: the place, why it's a gem, its story, and where it is on a map of South Florida with the gems nearby.",
+        "53 places from Jupiter to the Dry Tortugas: old estates and gardens, lighthouses, oddities like the Coral Castle and Stiltsville, wetlands, islands and Keys ghost towns. Tap a gem nearby to see it."
+      ],
+      "features": [
+        "A new place every day",
+        "Why it's a gem",
+        "A map with the gems nearby",
+        "More photos",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the photos)",
+      "color": "#0e0f12",
+      "icon": "apps/gem/icons/icon-512.png",
+      "url": "apps/gem/",
+      "external": false,
+      "shots": [
+        "apps/gem/shots/1.jpg",
+        "apps/gem/shots/2.jpg",
+        "apps/gem/shots/3.jpg"
+      ],
+      "version": "1.2"
+    },
+    {
+      "id": "graffiti",
+      "name": "Dylan's Graffiti Artist of the Day",
+      "short": "Graffiti",
+      "subtitle": "A graffiti and street artist a day",
+      "category": "Art",
+      "description": [
+        "A new graffiti or street artist every day, the same one as on the wall: one of their walls, what they're known for, where they're from on a map, their story and more of their work.",
+        "33 artists, from the New York subway era to Banksy, Keith Haring, Os Gêmeos, JR, Invader and Vhils, in a shuffled order."
+      ],
+      "features": [
+        "A new artist every day",
+        "What they are known for",
+        "Where they are from, on a map",
+        "More of their work",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the photos)",
+      "color": "#0e0f12",
+      "icon": "apps/graffiti/icons/icon-512.png",
+      "url": "apps/graffiti/",
+      "external": false,
+      "shots": [
+        "apps/graffiti/shots/1.jpg",
+        "apps/graffiti/shots/2.jpg",
+        "apps/graffiti/shots/3.jpg",
+        "apps/graffiti/shots/4.jpg"
+      ],
+      "version": "1.2"
+    },
+    {
+      "id": "drink",
+      "name": "Dylan's Mixology",
+      "short": "Mixology",
+      "subtitle": "A cocktail a day, and how to make it",
+      "category": "Learn",
+      "description": [
+        "Mixology: a new cocktail every day, the same one as on the wall: the drink, what you need (every ingredient with its measure, in ounces), how to make it, its story, its glass and its family.",
+        "82 drinks: every official IBA cocktail and well-known classics, from the Old Fashioned and the Negroni to the Mojito, the Mai Tai and the Espresso Martini. Recipes and photos from TheCocktailDB."
+      ],
+      "features": [
+        "A new cocktail every day",
+        "What you need, in ounces",
+        "How to make it",
+        "Its story",
+        "Light or dark"
+      ],
+      "internet": "Needed (for the photos)",
+      "color": "#0e0f12",
+      "icon": "apps/drink/icons/icon-512.png",
+      "url": "apps/drink/",
+      "external": false,
+      "shots": [
+        "apps/drink/shots/1.jpg",
+        "apps/drink/shots/2.jpg",
+        "apps/drink/shots/3.jpg"
+      ],
+      "version": "1.1"
     },
     {
       "id": "splitflap",
@@ -614,8 +820,8 @@
         "apps/splitflap/shots/2.jpg",
         "apps/splitflap/shots/3.jpg"
       ],
-      "version": "1.6"
+      "version": "1.7"
     }
   ],
-  "updated": "2026-11-12"
+  "updated": "2026-12-21"
 }

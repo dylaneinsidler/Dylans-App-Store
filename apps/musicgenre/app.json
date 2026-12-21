@@ -1,0 +1,30 @@
+{
+  "name": "Dylan's Music Genre of the Day",
+  "short": "Music Genre",
+  "subtitle": "A music genre a day, with songs to hear",
+  "category": "Music",
+  "order": 4,
+  "background": "#0e0f12",
+  "internet": "Needed (for the covers and songs)",
+  "source": [
+    "Dylan's Music Genre of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js",
+    "where.js",
+    "mapdata.js"
+  ],
+  "description": [
+    "A new music genre every day, the same one as on the wall: a classic album, what it sounds like, where it was born on a map, its story, its key artists, and a song by each one to play (30 seconds each).",
+    "67 genres, from Delta blues and bebop to dub, Detroit techno, grunge and Afrobeats, in a shuffled order: all of them before any comes back."
+  ],
+  "features": [
+    "A new genre every day",
+    "What it sounds like, in a line",
+    "Where it was born, on a map",
+    "Five songs to play",
+    "Its key artists",
+    "Light or dark"
+  ]
+}

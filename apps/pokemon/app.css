@@ -38,3 +38,50 @@
 .lesson .lt { font-size: 22px; margin: 2px 0 6px; }
 .lesson p { margin: 0 0 6px; line-height: 1.45; }
 .lesson .try { opacity: .8; font-size: 14px; } .lesson .try b { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-right: 6px; }
+
+/* ---- Its own fonts, as on the desktop (pokemon.css, Pokemon 1.8), like a game's: Fredoka, round and bouncy, for the
+   names, the types and the buttons (long names narrow with its width axis, then shrink: fit() in app.js); Nunito,
+   round too but easy to read, for the reading and the labels; Press Start 2P, the old Game Boy games' pixel letters, for
+   the numbers and the stats; M PLUS Rounded 1c for the Japanese name. app.js loads them from Google Fonts and waits for
+   them (2.5 seconds at most). */
+:root {
+  --display: 'Fredoka', -apple-system, 'Segoe UI', system-ui, sans-serif; --sans: 'Nunito', -apple-system, 'Segoe UI', system-ui, sans-serif;
+  --pixel: 'Press Start 2P', ui-monospace, Menlo, Consolas, monospace; --jp: 'M PLUS Rounded 1c', 'Hiragino Maru Gothic ProN', 'Yu Gothic UI', sans-serif;
+}
+.fonts-wait #entry, .fonts-wait #dex { opacity: 0; }
+#entry, #dex { transition: opacity .25s; font-family: var(--sans); }
+#entry .d-head .k { font-family: var(--sans); font-weight: 800; font-size: 12px; letter-spacing: .14em; white-space: nowrap; }
+#entry .d-head .date { font-family: var(--sans); font-weight: 600; font-size: 14.5px; }
+#entry .d-theme button { font-family: var(--sans); font-weight: 800; }
+.hero .num { right: -4px; bottom: -10px; font: 400 82px/1 var(--pixel); letter-spacing: -.04em; color: rgba(255, 255, 255, .13); }
+:root[data-theme="light"] .hero .num { color: rgba(0, 0, 0, .07); }
+#entry .d-title .meta { margin-top: 16px; font: 400 11px/1.7 var(--pixel); letter-spacing: .02em; color: var(--muted); }
+#entry .d-title h1 { margin: 4px 0 0; font-family: var(--display); font-weight: 600; font-size: 50px; line-height: 1.02; letter-spacing: -.01em;
+  white-space: nowrap; }
+#entry .d-title .sub { margin-top: 4px; font-family: var(--sans); font-style: normal; font-weight: 600; font-size: 18px; }
+#entry .d-title .sub .jp { margin-left: 12px; font-family: var(--jp); font-weight: 500; font-size: 17px; white-space: nowrap; }
+.type { font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; padding: 5px 12px 4px; }
+.mrow .type { font-size: 11px; padding: 4px 9px 3px; }
+.types .type { font-size: 14px; padding: 6px 15px 5px; }
+#entry .d-card h2 { font-family: var(--sans); font-weight: 800; letter-spacing: .16em; }
+#entry .d-card p { font-family: var(--sans); font-weight: 500; }
+.lesson .lt { font-family: var(--display); font-weight: 600; font-size: 23px; line-height: 1.15; margin: 2px 0 8px; }
+.lesson .try b { font-family: var(--sans); font-weight: 800; }
+.dex { font-family: var(--sans); font-weight: 500; line-height: 1.45; }
+.dex small { font: 800 11px var(--sans); letter-spacing: .14em; }
+.stat { grid-template-columns: 74px 40px 1fr; }
+.stat span { font: 800 11px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.stat b { font: 400 11px/20px var(--pixel); }
+.mrow { grid-template-columns: 104px 1fr; }
+.mrow > span { font: 800 11px/24px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
+.fm span { font-family: var(--display); font-weight: 500; font-size: 14px; line-height: 1.15; text-align: center; }
+.fm small { font-family: var(--sans); font-weight: 600; text-align: center; }
+#entry .d-facts div { font-family: var(--sans); font-weight: 800; font-size: 11px; letter-spacing: .14em; }
+#entry .d-facts b { font-family: var(--sans); font-weight: 600; font-size: 18px; }
+.back { font-family: var(--display); font-weight: 500; }
+#dex .screen-name { font-family: var(--sans); font-weight: 800; }
+.find { font-family: var(--sans); font-weight: 600; }
+.regions button { font-family: var(--display); font-weight: 600; font-size: 15px; }
+.regions button small { font-family: var(--sans); font-weight: 700; }
+.mon .dn { font: 400 8px/1.6 var(--pixel); color: var(--muted); letter-spacing: .02em; }
+.mon span.dm { font-family: var(--sans); font-weight: 700; font-size: 12px; }

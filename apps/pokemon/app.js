@@ -18,6 +18,33 @@
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const chip = t => `<span class="type" style="--t:${TYPE[t] || '#888'}">${cap(t)}</span>`;
 
+  // ---- Its own fonts, as on the desktop (Pokemon 1.8, pokemon.css): Fredoka, Nunito, Press Start 2P and M PLUS Rounded
+  // 1c, from Google Fonts. The page waits for them (2.5 seconds at most) rather than jump from one font to another;
+  // sw.js keeps them for next time.
+  const FONTS = 'family=Fredoka:wdth,wght@75..125,400..700&family=Nunito:ital,wght@0,400..900;1,400..700&family=Press+Start+2P&family=M+PLUS+Rounded+1c:wght@500';
+  let fontsIn = false;
+  const fontsDone = () => { if (fontsIn) return; fontsIn = true; fit(); html.classList.remove('fonts-wait'); };
+  html.classList.add('fonts-wait');
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${FONTS}&display=swap` });
+  link.onload = () => { void document.body.offsetWidth; (document.fonts ? document.fonts.ready : Promise.resolve()).then(fontsDone); };
+  link.onerror = fontsDone;
+  document.head.append(link);
+  setTimeout(fontsDone, 2500);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => fit());
+
+  // A long name (Crabominable, Brambleghast, Meowscarada) stays on one line: its letters narrow a little first (Fredoka's
+  // width axis, as on the desktop's fitName), then it gets smaller.
+  function fit() {
+    const h = document.querySelector('#entry .d-title h1');
+    if (!h) return;
+    h.style.fontStretch = h.style.fontSize = '';
+    const fits = () => h.scrollWidth <= h.clientWidth + 1;
+    for (const w of [100, 94, 88, 82, 76]) { if (fits()) return; h.style.fontStretch = w + '%'; }
+    let size = parseFloat(getComputedStyle(h).fontSize);
+    while (!fits() && size > 28) { size -= 1; h.style.fontSize = size + 'px'; }
+  }
+  addEventListener('resize', () => fit());
+
   let theme = q.get('theme') || Phone.store.get('pokemon.theme', 'dark');
   function setTheme(t) {
     theme = t === 'light' ? 'light' : 'dark';
@@ -56,10 +83,10 @@
         <div class="d-theme"><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div>
       ${browsing ? `<a class="back" href="#"><img src="${sprite(todays.n)}" alt="">Back to today&rsquo;s Pok&eacute;mon</a>` : ''}
       <div class="hero" style="--c:${c}"><img src="${art(p.n)}" alt=""><span class="num">${String(p.n).padStart(4, '0')}</span></div>
-      <div class="d-title"><div class="meta">No. ${String(p.n).padStart(4, '0')} &middot; Generation ${ROMAN[p.gen] || p.gen} &middot; ${esc(p.region || '')}</div>
-        <h1 class="serif">${esc(p.name)}</h1><div class="sub">${esc(p.genus || '')}${p.jp ? ` &middot; ${esc(p.jp)}` : ''}</div>
+      <div class="d-title"><div class="meta">No. ${String(p.n).padStart(4, '0')} &middot; Gen ${ROMAN[p.gen] || p.gen} &middot; ${esc(p.region || '')}</div>
+        <h1>${esc(p.name)}</h1><div class="sub">${esc(p.genus || '')}${p.jp ? `<span class="jp" lang="ja">${esc(p.jp)}</span>` : ''}</div>
         <div class="types">${p.types.map(chip).join('')}</div></div>
-      ${lesson ? `<div class="d-card lesson"><h2>${browsing ? `${esc(p.name)}&rsquo;s lesson` : 'Today&rsquo;s lesson'}</h2><p class="lt serif">${esc(lesson.title)}</p>
+      ${lesson ? `<div class="d-card lesson"><h2>${browsing ? `${esc(p.name)}&rsquo;s lesson` : 'Today&rsquo;s lesson'}</h2><p class="lt">${esc(lesson.title)}</p>
         <p>${esc(lesson.lesson)}</p><p class="try"><b>Try today</b> ${esc(lesson.try)}</p></div>` : ''}
       ${(p.dex || []).length ? `<div class="d-card"><h2>The Pok&eacute;dex says</h2>${p.dex.slice(0, 3).map(d => `<p class="dex">&ldquo;${esc(d.text)}&rdquo;<small>Pok&eacute;mon ${esc(d.game)}</small></p>`).join('')}</div>` : ''}
       <div class="d-card"><h2>Base stats &middot; total ${p.stats.reduce((a, b) => a + b, 0)}</h2>${p.stats.map((v, i) =>
@@ -74,6 +101,7 @@
 `;
     document.querySelector('.d-theme').onclick = ev => { const b = ev.target.closest('button'); if (b) setTheme(b.dataset.t); };
     setTheme(theme);
+    fit();
   }
 
   // ---- The Pokedex: a region at a time (or a search), the sprites to tap ----
@@ -85,7 +113,7 @@
       <div class="screen-name">The Pok&eacute;dex &middot; all ${all.length.toLocaleString()}</div>
       <input class="find" id="dex-find" placeholder="Find by name or number" value="${esc(dx.find)}" spellcheck="false" autocomplete="off">
       <div class="regions">${REGIONS.map((r, i) => `<button class="${!qq && r === dx.region ? 'on' : ''}" data-region="${r}">${r}<small>Gen ${ROMAN[i + 1]}</small></button>`).join('')}</div>
-      <div class="grid">${list.map(p => `<a class="mon${p.n === todayN ? ' today' : ''}" href="#n=${p.n}" style="--c:${TYPE[p.types[0]] || '#888'}"><img src="${sprite(p.n)}" alt="" loading="lazy"><span>${esc(p.name)}</span></a>`).join('')
+      <div class="grid">${list.map(p => `<a class="mon${p.n === todayN ? ' today' : ''}" href="#n=${p.n}" style="--c:${TYPE[p.types[0]] || '#888'}"><img src="${sprite(p.n)}" alt="" loading="lazy"><span class="dn">${String(p.n).padStart(4, '0')}</span><span class="dm">${esc(p.name)}</span></a>`).join('')
         || '<p class="muted">No Pok&eacute;mon by that name.</p>'}</div>`;
     const f = document.getElementById('dex-find');
     f.oninput = () => { dx.find = f.value; clearTimeout(dex.t); dex.t = setTimeout(() => { dex(); const g = document.getElementById('dex-find'); g.focus(); g.setSelectionRange(g.value.length, g.value.length); }, 300); };

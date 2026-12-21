@@ -1,0 +1,19 @@
+[
+ {
+  "name": "A movement",
+  "url": "#n=2",
+  "settle": 6000
+ },
+ {
+  "name": "More from it",
+  "url": "#n=24",
+  "settle": 6000,
+  "scroll": ".o-gallery",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=43",
+  "settle": 6000
+ }
+]

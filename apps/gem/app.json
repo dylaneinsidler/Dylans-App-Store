@@ -1,0 +1,29 @@
+{
+  "name": "Dylan's Florida Hidden Gem of the Day",
+  "short": "Hidden Gem",
+  "subtitle": "A South Florida hidden gem a day",
+  "category": "Every Day",
+  "order": 11,
+  "background": "#0e0f12",
+  "internet": "Needed (for the photos)",
+  "source": [
+    "Dylan's Florida Hidden Gem of the Day",
+    "Dylan's Hidden Gem of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js",
+    "mapdata.js"
+  ],
+  "description": [
+    "A new South Florida hidden gem every day, the same one as on the wall: the place, why it's a gem, its story, and where it is on a map of South Florida with the gems nearby.",
+    "53 places from Jupiter to the Dry Tortugas: old estates and gardens, lighthouses, oddities like the Coral Castle and Stiltsville, wetlands, islands and Keys ghost towns. Tap a gem nearby to see it."
+  ],
+  "features": [
+    "A new place every day",
+    "Why it's a gem",
+    "A map with the gems nearby",
+    "More photos",
+    "Light or dark"
+  ]
+}

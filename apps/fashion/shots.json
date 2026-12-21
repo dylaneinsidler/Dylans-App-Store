@@ -1,0 +1,19 @@
+[
+ {
+  "name": "A style",
+  "url": "#n=17",
+  "settle": 6000
+ },
+ {
+  "name": "Its pieces",
+  "url": "#n=13",
+  "settle": 6000,
+  "scroll": ".o-list",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=9",
+  "settle": 6000
+ }
+]

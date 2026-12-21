@@ -1,0 +1,29 @@
+{
+  "name": "Dylan's Graffiti Artist of the Day",
+  "short": "Graffiti",
+  "subtitle": "A graffiti and street artist a day",
+  "category": "Art",
+  "order": 11,
+  "background": "#0e0f12",
+  "internet": "Needed (for the photos)",
+  "source": [
+    "Dylan's Graffiti Artist of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js",
+    "where.js",
+    "mapdata.js"
+  ],
+  "description": [
+    "A new graffiti or street artist every day, the same one as on the wall: one of their walls, what they're known for, where they're from on a map, their story and more of their work.",
+    "33 artists, from the New York subway era to Banksy, Keith Haring, Os Gêmeos, JR, Invader and Vhils, in a shuffled order."
+  ],
+  "features": [
+    "A new artist every day",
+    "What they are known for",
+    "Where they are from, on a map",
+    "More of their work",
+    "Light or dark"
+  ]
+}

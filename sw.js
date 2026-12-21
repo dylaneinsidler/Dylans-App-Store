@@ -9,8 +9,22 @@ const CACHE = 'dylans-app-store';
 const KEEP_FROM = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com|cdn\.jsdelivr\.net|unpkg\.com|sefaria\.org)$/;
 const SLOW = 4000;   // ms to wait for the internet before using the kept copy
 
+// The icons changed in store 1.57 (every app in the Desktop icons' style; Dylan, December 2026), and pictures come from
+// the kept copy first, so this version lets go of the kept icons once: the new ones come fresh the next time. (An icon
+// already on the Home Screen stays as it was saved there: remove the app and add it again for the new one.)
+const ICONS = '1.57';
+
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const cache = await caches.open(CACHE);
+  const mark = new Request(new URL('./.icons-version', location).href);
+  const had = await cache.match(mark);
+  if (!had || (await had.text()) !== ICONS) {
+    for (const req of await cache.keys()) if (/\/icons\/icon-\d+\.png$/.test(new URL(req.url).pathname)) await cache.delete(req);
+    await cache.put(mark, new Response(ICONS));
+  }
+  await self.clients.claim();
+})()));
 
 self.addEventListener('fetch', e => {
   const req = e.request;

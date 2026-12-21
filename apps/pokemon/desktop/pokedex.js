@@ -134,6 +134,21 @@ window.Dex = (() => {
     if (!params.get('date') && !asked) setInterval(() => { if (today().getTime() !== day.getTime()) location.reload(); }, 60000);
   }
 
+  // A long name (Crabominable, Squawkabilly) stays inside its space: Fredoka narrows its letters first, then, only if it
+  // must, gets a little smaller. Measured once the fonts are in.
+  function fitName(h1) {
+    if (!h1) return;
+    const fit = () => {
+      h1.style.fontStretch = h1.style.fontSize = '';
+      const fits = () => h1.scrollWidth <= h1.clientWidth + 1;
+      for (const w of [100, 94, 88, 82, 76]) { if (fits()) return; h1.style.fontStretch = w + '%'; }
+      let size = parseFloat(getComputedStyle(h1).fontSize);
+      while (!fits() && size > 40) { size *= 0.96; h1.style.fontSize = size.toFixed(1) + 'px'; }
+    };
+    fit();
+    if (document.fonts) document.fonts.ready.then(fit);
+  }
+
   // ---- Left screen: the picture ----
   function art() {
     const p = mon, k = kind(p);
@@ -152,6 +167,7 @@ window.Dex = (() => {
       </div>
       <div class="credit">Official artwork &copy; The Pok&eacute;mon Company</div>`;
     frame();
+    fitName(document.querySelector('.title h1'));
 
     // The painted picture, once there is one (make-image.ps1 may still be making today's: keep looking for a while).
     const img = document.querySelector('.painting');
@@ -225,6 +241,7 @@ window.Dex = (() => {
         ${browsing ? `<button class="back-today"><img alt="" src="${sprite(todays.n)}"><span><small>Back to</small>Today’s Pokémon</span></button>` : ''}
       </footer>`;
     if (!framed) { frame(); framed = true; addDexButton(); }
+    fitName(document.querySelector('header h1'));
     const audio = new Audio(cry(p.n));
     document.querySelector('.cry').onclick = () => { audio.currentTime = 0; audio.play().catch(() => {}); };
     document.querySelectorAll('.fm[data-n]').forEach(el => el.onclick = () => entry(+el.dataset.n));

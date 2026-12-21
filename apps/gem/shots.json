@@ -1,0 +1,19 @@
+[
+ {
+  "name": "A gem",
+  "url": "#n=37",
+  "settle": 6000
+ },
+ {
+  "name": "Where it is",
+  "url": "#n=10",
+  "settle": 6000,
+  "scroll": ".o-map",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=52",
+  "settle": 6000
+ }
+]

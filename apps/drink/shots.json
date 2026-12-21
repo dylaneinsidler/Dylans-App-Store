@@ -1,0 +1,19 @@
+[
+ {
+  "name": "A drink",
+  "url": "#n=48",
+  "settle": 6000
+ },
+ {
+  "name": "Its story",
+  "url": "#n=56",
+  "settle": 6000,
+  "scroll": ".d-card:has(.o-more)",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=52",
+  "settle": 6000
+ }
+]

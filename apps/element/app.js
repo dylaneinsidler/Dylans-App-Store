@@ -8,6 +8,20 @@
   const byN = Object.fromEntries(D.elements.map(e => [e.number, e]));
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // ---- Its own fonts, as on the desktop (Element 1.14, element.css): Space Grotesk, STIX Two Text and IBM Plex Mono,
+  // from Google Fonts. The page waits for them (2.5 seconds at most) rather than jump from one font to another; sw.js
+  // keeps them for next time, so it still works without internet.
+  const FONTS = 'family=Space+Grotesk:wght@400..700&family=STIX+Two+Text:ital,wght@0,400..700;1,400..700&family=IBM+Plex+Mono:wght@400;500;600';
+  let fontsIn = false;
+  const fontsDone = () => { if (fontsIn) return; fontsIn = true; fitName(); html.classList.remove('fonts-wait'); };
+  html.classList.add('fonts-wait');
+  const link = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: `https://fonts.googleapis.com/css2?${FONTS}&display=swap` });
+  link.onload = () => { void document.body.offsetWidth; (document.fonts ? document.fonts.ready : Promise.resolve()).then(fontsDone); };
+  link.onerror = fontsDone;
+  document.head.append(link);
+  setTimeout(fontsDone, 2500);
+  if (document.fonts) document.fonts.addEventListener('loadingdone', () => fitName());
+
   // ---- Light / Dark (dark first, like the desktop app) ----
   let theme = q.get('theme') || Phone.store.get('element.theme', 'dark');
   function setTheme(t) {
@@ -60,16 +74,15 @@
   const F = k => k == null ? '–' : `${Math.round((k - 273.15) * 9 / 5 + 32).toLocaleString('en-US')}°F`;
   const kind = e => e.category.replace(/^unknown, (probably|predicted to be) /, 'probably ').replace(/\b\w/, c => c.toUpperCase());
 
-  // A long name like Praseodymium shrinks until it fits on one line beside the tile.
+  // A long name like Rutherfordium or Praseodymium shrinks until it fits on one line beside the tile.
   function fitName() {
     const h = document.querySelector('.el-hero h1');
     if (!h) return;
-    let size = 38;
+    let size = 40;
     h.style.fontSize = size + 'px';
     while (h.scrollWidth > h.clientWidth && size > 20) h.style.fontSize = --size + 'px';
   }
   addEventListener('resize', fitName);
-  if (document.fonts) document.fonts.ready.then(fitName);
   const picked = () => +((location.hash.match(/n=(\d+)/) || [])[1] || q.get('n') || 0);
   function draw() {
     const day = today(), todays = byN[numberFor(day)], e = byN[picked()] || todays, browsing = e !== todays;
@@ -84,8 +97,8 @@
         <div class="d-theme"><button data-t="light">Light</button><button data-t="dark">Dark</button></div></div>
       <div class="el-hero">
         <div class="tile" style="--fam:${fam[2]}"><span class="n">${e.number}</span><span class="m">${e.mass.toFixed(e.mass < 100 ? 3 : 2)}</span>
-          <span class="s serif">${esc(e.symbol)}</span><span class="w">${esc(e.name)}</span></div>
-        <div class="d-title"><h1 class="serif">${esc(e.name)}</h1><div class="sub"><i class="fam" style="--fam:${fam[2]}"></i>${esc(kind(e))} &middot; number ${e.number}</div></div>
+          <span class="s">${esc(e.symbol)}</span><span class="w">${esc(e.name)}</span></div>
+        <div class="d-title"><h1>${esc(e.name)}</h1><div class="sub"><i class="fam" style="--fam:${fam[2]}"></i>${esc(kind(e))} &middot; <span>number ${e.number}</span></div></div>
       </div>
       <div class="d-card"><h2>The periodic table</h2>
         <div class="ptable">${D.elements.map(el => `<a class="c${el.number === e.number ? ' today' : ''}" href="#n=${el.number}" style="grid-column:${el.x};grid-row:${el.y + (el.y >= 8 ? 1 : 0)};--fam:${family(el)[2]}" title="${esc(el.name)}">${esc(el.symbol)}</a>`).join('')}<div class="gap"></div></div>
@@ -105,9 +118,10 @@
       <div class="d-card"><h2>The facts</h2><div class="d-facts">
         <div>Melts at<b>${F(e.melt)}</b></div><div>Boils at<b>${F(e.boil)}</b></div>
         <div>At room temperature<b>${esc((e.phase || '').toLowerCase() === 'gas' ? 'a gas' : (e.phase || '').toLowerCase() === 'liquid' ? 'a liquid' : 'a solid')}</b></div>
-        <div>Weighs<b>${e.density != null ? `${e.density} g per cm³` : '–'}</b></div>
-        <div>${/^\d|BC|AD|ancient|prehistor/i.test(e.discovered || '') ? 'Found' : 'Found by'}<b>${esc(e.discovered || '–')}</b></div><div>Electrons<b>${esc((e.shells || []).join(' · '))}</b></div>
-        ${e.appearance ? `<div style="grid-column:span 2">Looks like<b>${esc(e.appearance.charAt(0).toUpperCase() + e.appearance.slice(1))}</b></div>` : ''}
+        <div>Weighs${e.phase === 'Gas' && e.density != null ? ' (as a gas)' : ''}<b>${e.density != null ? `${e.density}<small> g\u00a0per\u00a0cm³</small>` : '–'}</b></div>
+        <div class="wide words">${/^\d|BC|AD|ancient|prehistor/i.test(e.discovered || '') ? 'Found' : 'Found by'}<b>${esc(e.discovered || '–')}</b></div>
+        <div class="wide shells">Electrons<b>${esc((e.shells || []).join(' · '))}</b></div>
+        ${e.appearance ? `<div class="wide words">Looks like<b>${esc(e.appearance.charAt(0).toUpperCase() + e.appearance.slice(1))}</b></div>` : ''}
       </div></div>
       ${browsing ? '' : `<div class="d-next"><div>Yesterday<b>${esc(prev.name)}</b></div><div style="text-align:right">Tomorrow<b>${esc(next.name)}</b></div></div>`}`;
     document.getElementById('table').innerHTML = '';

@@ -1,0 +1,27 @@
+{
+  "name": "Dylan's Art Genre of the Day",
+  "short": "Art Genre",
+  "subtitle": "An art movement a day, and how to spot it",
+  "category": "Art",
+  "order": 9,
+  "background": "#0e0f12",
+  "internet": "Needed (for the paintings)",
+  "source": [
+    "Dylan's Art Genre of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js"
+  ],
+  "description": [
+    "A new art movement every day, the same one as on the wall: one of its great paintings, how to spot the style, its story, its key artists and more of its pieces.",
+    "57 movements, from Gothic and the Renaissance through Impressionism, Cubism and Surrealism to Pop Art and Street Art, in a shuffled order: all of them before any comes back. The paintings come from the Art Institute of Chicago and Wikimedia Commons."
+  ],
+  "features": [
+    "A new art movement every day",
+    "How to spot it, in a line",
+    "Its key artists",
+    "More of its paintings",
+    "Light or dark"
+  ]
+}

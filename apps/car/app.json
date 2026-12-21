@@ -1,0 +1,27 @@
+{
+  "name": "Dylan's Car of the Day",
+  "short": "Car",
+  "subtitle": "A great car a day, and why it matters",
+  "category": "Learn",
+  "order": 11,
+  "background": "#0e0f12",
+  "internet": "Needed (for the photos)",
+  "source": [
+    "Dylan's Car of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js"
+  ],
+  "description": [
+    "A new great car every day, the same one as on the wall: the car, why it matters, its story, more views and its numbers (maker, years, engine, layout, designer).",
+    "74 cars, from the Model T and the Beetle through muscle cars, Ferraris, Lamborghinis and the Japanese legends to Tesla, in a shuffled order."
+  ],
+  "features": [
+    "A new car every day",
+    "Why it matters",
+    "More views",
+    "Its numbers",
+    "Light or dark"
+  ]
+}

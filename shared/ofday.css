@@ -1,0 +1,95 @@
+/* The seven "of the day" apps of December 2026 (shared/ofday.js), on top of the shared daily look (daily.css). The
+   accent color and the fonts come from each desktop app's config.js. */
+
+/* ---- The app's own fonts (config.js fonts; ofday.js sets each as the variable of the same name, as the desktop's
+   daily.js does). These are what's used when an app sets nothing: the phone's own fonts. */
+:root {
+  --display: "Iowan Old Style", Palatino, Georgia, serif;          /* the big name */
+  --text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;   /* the story, the lists */
+  --voice: var(--text);                                             /* the line under the name, the note */
+  --label: var(--text);                                             /* labels, buttons, facts, the date */
+  --brand: var(--label);                                            /* the app's name at the top */
+  --display-size: 1; --display-weight: 600; --display-style: normal; --display-spacing: -.01em; --display-case: none;
+  --display-line: 1.04; --display-gap: 0px;
+  --voice-size: 1; --voice-weight: 400; --voice-style: italic; --quote-weight: 400; --quote-style: normal;
+  --text-size: 1;
+  --label-weight: 700; --label-spacing: .24em;
+  --brand-scale: 1; --brand-weight: 700; --brand-spacing: .24em; --brand-case: uppercase;
+  --sans: var(--label);                                             /* the map's names (where.js) */
+}
+.fonts-wait #ofday { opacity: 0; }
+#ofday { transition: opacity .25s; font-family: var(--text); }
+.d-head > div:first-child { min-width: 0; }
+.d-head .k { line-height: 1.25; font-family: var(--brand); font-weight: var(--brand-weight); text-transform: var(--brand-case);
+  font-size: calc(12px * var(--brand-scale)); letter-spacing: calc(var(--brand-spacing) * .6); }
+.d-head .date, .d-theme button, .d-card h2, .d-tag, .d-facts div, .o-more, .o-back, .o-source, .d-pic .credit,
+.o-gallery figcaption { font-family: var(--label); }
+.d-card h2, .d-tag { font-weight: var(--label-weight); }
+.d-card h2 { letter-spacing: calc(var(--label-spacing) * .66); }
+.d-title h1 { font-family: var(--display); font-weight: var(--display-weight); font-style: var(--display-style);
+  text-transform: var(--display-case); letter-spacing: var(--display-spacing); line-height: var(--display-line);
+  font-size: calc(44px * var(--display-size)); overflow-wrap: normal; padding-bottom: var(--display-gap); }
+.d-title .sub { font-family: var(--voice); font-style: var(--voice-style); font-weight: var(--voice-weight);
+  font-size: calc(17px * var(--voice-size)); }
+.d-card p, .o-list { font-family: var(--text); font-size: calc(17px * var(--text-size)); }
+.o-list { font-size: calc(16px * var(--text-size)); }
+.d-card .big { font-family: var(--voice); font-style: var(--quote-style); font-weight: var(--quote-weight);
+  font-size: calc(21px * var(--voice-size)); }
+.d-facts b { font-family: var(--label); }
+
+.d-tag { color: #fff; }
+.d-pic img { max-height: 78vh; object-fit: contain; margin: 0 auto; }
+.o-list { columns: 2; column-gap: 20px; }
+.o-list.one { columns: 1; }
+.o-list li { break-inside: avoid; }
+.o-list li::marker { color: var(--accent); }
+.o-more { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.o-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.o-gallery figure { margin: 0; min-width: 0; }
+.o-gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; background: var(--bg); }
+.o-gallery figcaption { margin-top: 4px; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.o-source { margin: 16px 16px 28px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.o-back { display: inline-block; margin-top: 10px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.shot .o-back { display: none; }
+
+/* ---- "Where it was born" / "Where they're from" (Music Genre, Graffiti Artist): the desktop apps' own map (where.js
+   with mapdata.js, Natural Earth's outlines), drawn at a bigger size and scaled to the card, so the names are small
+   enough for a phone. The colors are the desktop app.css's. */
+.o-where { position: relative; overflow: hidden; border-radius: 12px; margin-top: 2px; }
+.o-where .where-map { position: absolute; left: 0; top: 0; width: 600px; height: 400px; transform-origin: 0 0;
+  background: var(--map-space); }
+.o-where {
+  --map-space: color-mix(in srgb, var(--ink) 4%, var(--bg));
+  --map-sea: color-mix(in srgb, var(--accent) 13%, color-mix(in srgb, var(--ink) 2%, var(--bg)));
+  --map-land: color-mix(in srgb, var(--ink) 21%, var(--bg));
+  --map-edge: color-mix(in srgb, var(--ink) 42%, var(--bg));
+  --map-lit: color-mix(in srgb, var(--accent) 48%, var(--bg));
+  --globe-land: color-mix(in srgb, var(--ink) 36%, var(--bg)); }
+:root[data-theme="light"] .o-where {
+  --map-space: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  --map-sea: color-mix(in srgb, var(--accent) 11%, color-mix(in srgb, var(--ink) 4%, var(--bg)));
+  --map-land: color-mix(in srgb, #fff 55%, var(--bg));
+  --map-edge: color-mix(in srgb, var(--ink) 30%, var(--bg));
+  --map-lit: color-mix(in srgb, var(--accent) 45%, var(--bg));
+  --globe-land: color-mix(in srgb, #fff 70%, var(--bg)); }
+.where-svg { display: block; }
+.where-svg .sea { fill: var(--map-sea); }
+.where-svg .grid { fill: none; stroke: var(--ink); stroke-opacity: .06; stroke-width: 1; }
+.where-svg .land { fill: var(--map-land); }
+.where-svg .lit { fill: var(--map-lit); }
+.where-svg .states { fill: none; stroke: var(--map-edge); stroke-width: .8; stroke-opacity: .5; }
+.where-svg .borders { fill: none; stroke: var(--map-edge); stroke-width: 1; stroke-linejoin: round; }
+.where-svg .lit-edge { fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linejoin: round; }
+.where-svg text { paint-order: stroke; stroke: var(--map-sea); stroke-width: 5px; stroke-linejoin: round; }
+.where-svg .pin-name { font: 600 21px var(--sans); fill: var(--ink); }
+.where-svg .area-name { font: 700 15px var(--sans); letter-spacing: .14em; text-transform: uppercase; fill: var(--ink); }
+.where-svg .ctx-name { font: 600 12px var(--sans); letter-spacing: .12em; text-transform: uppercase; fill: var(--muted); }
+.where-svg .pin { fill: var(--accent); stroke: #fff; stroke-width: 3; }
+.where-svg .pin-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; transform-box: fill-box; transform-origin: center;
+  animation: where-pulse 2.4s ease-out infinite; }
+@keyframes where-pulse { from { transform: scale(.55); opacity: .9; } to { transform: scale(1.7); opacity: 0; } }
+.where-svg .globe-sea { fill: var(--map-sea); }
+.where-svg .globe-land { fill: var(--globe-land); }
+.where-svg .globe-lit { fill: var(--accent); }
+.where-svg .globe-view { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+.where-svg .globe-rim { fill: none; stroke: var(--map-edge); stroke-width: 1.2; }

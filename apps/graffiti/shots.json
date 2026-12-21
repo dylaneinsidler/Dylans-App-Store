@@ -1,0 +1,26 @@
+[
+ {
+  "name": "An artist",
+  "url": "#n=10",
+  "settle": 6000
+ },
+ {
+  "name": "Where they’re from",
+  "url": "#n=12",
+  "settle": 6000,
+  "scroll": ".o-where",
+  "offset": 150
+ },
+ {
+  "name": "Their work",
+  "url": "#n=12",
+  "settle": 6000,
+  "scroll": ".o-gallery",
+  "offset": 90
+ },
+ {
+  "name": "In light",
+  "url": "?theme=light#n=21",
+  "settle": 6000
+ }
+]

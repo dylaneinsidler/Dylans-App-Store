@@ -1,0 +1,27 @@
+{
+  "name": "Dylan's Fashion Style of the Day",
+  "short": "Style",
+  "subtitle": "A fashion style a day, for men and women",
+  "category": "Art",
+  "order": 10,
+  "background": "#0e0f12",
+  "internet": "Needed (for the photos)",
+  "source": [
+    "Dylan's Fashion Style of the Day"
+  ],
+  "copy": [
+    "data.js",
+    "config.js"
+  ],
+  "description": [
+    "A new fashion style every day, the same one as on the wall: a photo of the look, the look in a line, its story, and its key pieces for men and for women.",
+    "32 styles, from Victorian and flapper to mod, punk, hip-hop, grunge, Miami Vice and quiet luxury, in a shuffled order."
+  ],
+  "features": [
+    "A new style every day",
+    "The look, in a line",
+    "Key pieces for men and for women",
+    "More photos",
+    "Light or dark"
+  ]
+}
