@@ -645,33 +645,6 @@ window.CORKBOARD_GOING = {
    "ics": "desktop/ics/2026-12-04-art-basel.ics"
   },
   {
-   "id": "2026-12-11-holiday-boat-parade",
-   "date": "2026-12-11",
-   "what": "Pompano Beach Holiday Boat Parade",
-   "where": "Intracoastal, Pompano Beach",
-   "kind": "boat",
-   "at": [
-    26.2318,
-    -80.0985
-   ],
-   "short": "Holiday Boat Parade",
-   "ics": "desktop/ics/2026-12-11-holiday-boat-parade.ics"
-  },
-  {
-   "id": "2026-12-12-winterfest",
-   "date": "2026-12-12",
-   "what": "Winterfest Boat Parade",
-   "time": "6:00 PM",
-   "where": "New River to the Intracoastal",
-   "kind": "boat",
-   "at": [
-    26.1183,
-    -80.1373
-   ],
-   "short": "Winterfest",
-   "ics": "desktop/ics/2026-12-12-winterfest.ics"
-  },
-  {
    "id": "2026-12-19-newbreed-miami",
    "date": "2026-12-19",
    "what": "Newbreed Miami Tropical Winter Open",

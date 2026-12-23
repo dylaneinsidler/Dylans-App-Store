@@ -12,7 +12,7 @@ const SLOW = 4000;   // ms to wait for the internet before using the kept copy
 // The icons changed in store 1.57 (every app in the Desktop icons' style; Dylan, December 2026), and pictures come from
 // the kept copy first, so this version lets go of the kept icons once: the new ones come fresh the next time. (An icon
 // already on the Home Screen stays as it was saved there: remove the app and add it again for the new one.)
-const ICONS = '1.57';
+const ICONS = '1.59';
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil((async () => {

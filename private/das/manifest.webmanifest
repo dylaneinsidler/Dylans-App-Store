@@ -11,12 +11,12 @@
   "theme_color": "#0d0d0d",
   "icons": [
     {
-      "src": "icons/icon-192.png?v=26e64e94",
+      "src": "icons/icon-192.png?v=4e8c582d",
       "sizes": "192x192",
       "type": "image/png"
     },
     {
-      "src": "icons/icon-512.png?v=26e64e94",
+      "src": "icons/icon-512.png?v=4e8c582d",
       "sizes": "512x512",
       "type": "image/png"
     }
